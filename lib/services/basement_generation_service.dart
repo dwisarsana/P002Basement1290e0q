@@ -1,4 +1,4 @@
-// lib/services/garden_generation_service.dart
+// lib/services/basement_generation_service.dart
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -11,7 +11,7 @@ export '../replicate_nano_banana_service_multi.dart'
 
 /// Builds an optimised Imagen / Replicate prompt from the settings that the
 /// user selected in [CustomStudioScreen].
-class GardenPromptBuilder {
+class BasementPromptBuilder {
   static String build({
     required String styleName,
     required Map<String, dynamic> settings,
@@ -20,19 +20,19 @@ class GardenPromptBuilder {
 
     // ── Preservation prefix ──────────────────────────────────────────────
     parts.add(
-      'Transform this existing outdoor garden photo while preserving the '
+      'Transform this existing basement photo while preserving the '
       'exact same camera angle, perspective, spatial layout, '
-      'and surrounding architecture.',
+      'and surrounding structure.',
     );
 
     // ── Style ────────────────────────────────────────────────────────────
-    parts.add('Apply a $styleName garden design style to the outdoor space.');
+    parts.add('Apply a $styleName basement design style to the space.');
 
     // ── Season ───────────────────────────────────────────────────────────
     final season = settings['season'] as String?;
     if (season != null && season.isNotEmpty) {
-      parts.add('Set the garden in $season season with appropriate seasonal '
-          'plants, colors, and atmosphere.');
+      parts.add('Set the basement vibe to $season with appropriate '
+          'decor, colors, and atmosphere.');
     }
 
     // ── Time of Day ──────────────────────────────────────────────────────
@@ -41,29 +41,29 @@ class GardenPromptBuilder {
       parts.add('Lighting should reflect $timeOfDay ambiance.');
     }
 
-    // ── Plant density ────────────────────────────────────────────────────
+    // ── Furniture density ────────────────────────────────────────────────────
     final density = (settings['density'] as num?)?.toDouble() ?? 0.5;
     if (density > 0.7) {
-      parts.add('Dense, lush planting with abundant greenery and full canopy.');
+      parts.add('Dense furniture layout with abundant seating and decor.');
     } else if (density < 0.3) {
-      parts.add('Sparse, minimalist planting with open space and breathing room.');
+      parts.add('Sparse, minimalist layout with open space and breathing room.');
     } else {
-      parts.add('Balanced planting density with well-spaced plants.');
+      parts.add('Balanced furniture density with well-spaced items.');
     }
 
-    // ── Flower intensity ─────────────────────────────────────────────────
+    // ── Neon intensity ─────────────────────────────────────────────────
     final flowers = (settings['flowers'] as num?)?.toDouble() ?? 0.3;
     if (flowers > 0.6) {
       parts.add(
-          'Abundant colorful flowering plants and blooming borders.');
+          'Abundant colorful neon lights and bright accents.');
     } else if (flowers > 0.2) {
-      parts.add('Moderate floral accents and flowering shrubs.');
+      parts.add('Moderate neon accents and lighting.');
     }
 
     // ── Water ────────────────────────────────────────────────────────────
     final water = (settings['water'] as num?)?.toDouble() ?? 0.0;
     if (water > 0.4) {
-      parts.add('Include water features such as a fountain or pond.');
+      parts.add('Include amenities such as a bar or mini fridge.');
     }
 
     // ── Sunlight ─────────────────────────────────────────────────────────
@@ -73,14 +73,14 @@ class GardenPromptBuilder {
         : sunlight > 0.3
             ? 'partially shaded, dappled light'
             : 'softly shaded, cool tones';
-    parts.add('Garden has $lightDesc sunlight conditions.');
+    parts.add('Basement has $lightDesc sunlight conditions.');
 
-    // ── Tree size ────────────────────────────────────────────────────────
+    // ── Screen size ────────────────────────────────────────────────────────
     final treeSize = (settings['treeSize'] as num?)?.toDouble() ?? 0.5;
     if (treeSize > 0.7) {
-      parts.add('Include tall mature trees for scale and shade.');
+      parts.add('Include large TV screens or projectors.');
     } else if (treeSize < 0.3) {
-      parts.add('Small ornamental trees and compact shrubs only.');
+      parts.add('Small monitors or no screens only.');
     }
 
     // ── Color vibrancy ───────────────────────────────────────────────────
@@ -94,12 +94,12 @@ class GardenPromptBuilder {
     // ── Pathway ──────────────────────────────────────────────────────────
     final pathwayIdx = (settings['pathway'] as num?)?.toInt() ?? 0;
     const pathways = [
-      'stone path',
-      'wood deck',
-      'gravel',
-      'brick',
-      'concrete',
-      'flagstone',
+      'polished concrete',
+      'hardwood',
+      'carpet',
+      'rubber gym mat',
+      'epoxy',
+      'checkered tile',
     ];
     if (pathwayIdx < pathways.length) {
       parts.add(
@@ -117,7 +117,7 @@ class GardenPromptBuilder {
       'solar path lights',
     ];
     if (lightingIdx < lightingNames.length) {
-      parts.add('Garden lighting uses ${lightingNames[lightingIdx]}.');
+      parts.add('Basement lighting uses ${lightingNames[lightingIdx]}.');
     }
 
     // ── Water feature ────────────────────────────────────────────────────
@@ -139,7 +139,7 @@ class GardenPromptBuilder {
     parts.add(
       'Photorealistic result, professional landscape photography, '
       'consistent lighting and shadows, high resolution, 8K quality, '
-      'maintaining exact same outdoor space proportions and surroundings.',
+      'maintaining exact same room proportions and walls.',
     );
 
     return parts.join(' ');
@@ -147,15 +147,15 @@ class GardenPromptBuilder {
 }
 
 /// Thin wrapper that loads image bytes from a file path and calls the API.
-class GardenGenerationService {
-  GardenGenerationService()
-      : _api = ReplicateGardenAIService(
+class BasementGenerationService {
+  BasementGenerationService()
+      : _api = ReplicateBasementAIService(
           filter: SafePromptFilter(mode: 'strict'),
         );
 
-  final ReplicateGardenAIService _api;
+  final ReplicateBasementAIService _api;
 
-  /// [imagePath] — absolute path of the uploaded garden photo.
+  /// [imagePath] — absolute path of the uploaded basement photo.
   /// [styleName] — selected style name.
   /// [settings]  — map of all custom-studio slider / picker values.
   Future<String?> generate({
@@ -165,11 +165,11 @@ class GardenGenerationService {
     GenerationConfig config = const GenerationConfig(),
   }) async {
     final bytes = await File(imagePath).readAsBytes();
-    final prompt = GardenPromptBuilder.build(
+    final prompt = BasementPromptBuilder.build(
       styleName: styleName,
       settings: settings,
     );
-    debugPrint('[GardenGeneration] Prompt: $prompt');
+    debugPrint('[BasementGeneration] Prompt: $prompt');
 
     return _api.generateMultiBytes(
       images: [bytes],

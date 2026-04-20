@@ -2,13 +2,13 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../theme/app_theme.dart';
-import '../../models/garden_style.dart';
+import '../../models/basement_style.dart';
 import 'rendering_screen.dart';
 
 class BeforeAfterScreen extends StatefulWidget {
   final String originalPath;
   final String resultPath;
-  final GardenStyle style;
+  final BasementStyle style;
   final Map<String, dynamic> settings;
 
   const BeforeAfterScreen({
@@ -110,7 +110,7 @@ class _BeforeAfterScreenState extends State<BeforeAfterScreen> {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.mossGreen,
+                  backgroundColor: AppTheme.accentNeon,
                   padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
                 ),

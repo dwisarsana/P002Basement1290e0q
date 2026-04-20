@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
-import '../../models/garden_model.dart';
+import '../../models/basement_model.dart';
 import '../../services/storage_service.dart';
 import '../../theme/app_theme.dart';
 
@@ -50,7 +50,7 @@ class HistoryScreen extends StatefulWidget {
 }
 
 class _HistoryScreenState extends State<HistoryScreen> {
-  late Future<List<GardenModel>> _gardensFuture;
+  late Future<List<BasementModel>> _basementsFuture;
   _SortOption _sortOption = _SortOption.newest;
   bool _isSelecting = false;
   final Set<String> _selectedIds = {};
@@ -62,7 +62,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 
   void _loadData() {
-    _gardensFuture = context.read<StorageService>().loadGardens();
+    _basementsFuture = context.read<StorageService>().loadBasements();
   }
 
   void _reload() {
@@ -73,7 +73,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
     });
   }
 
-  List<GardenModel> _sort(List<GardenModel> list) {
+  List<BasementModel> _sort(List<BasementModel> list) {
     final sorted = [...list];
     switch (_sortOption) {
       case _SortOption.newest:
@@ -109,14 +109,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
       );
 
   // ── Delete selected ──────────────────────────────────────
-  Future<void> _deleteSelected(List<GardenModel> all) async {
+  Future<void> _deleteSelected(List<BasementModel> all) async {
     final confirm = await _showDeleteDialog(
         context, '${_selectedIds.length} item(s)');
     if (!confirm) return;
 
     final storage = context.read<StorageService>();
     final remaining = all.where((g) => !_selectedIds.contains(g.id)).toList();
-    await storage.saveGardens(remaining);
+    await storage.saveBasements(remaining);
     _reload();
   }
 
@@ -126,7 +126,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
           builder: (_) => AlertDialog(
             backgroundColor: AppTheme.charcoal,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            title: const Text('Delete Garden?',
+            title: const Text('Delete Basement?',
                 style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
             content: Text(
               'Remove $label from your history? This cannot be undone.',
@@ -189,24 +189,24 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
                   decoration: BoxDecoration(
                     color: selected
-                        ? AppTheme.mossGreen.withValues(alpha: 0.2)
+                        ? AppTheme.accentNeon.withValues(alpha: 0.2)
                         : Colors.white.withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: selected
-                          ? AppTheme.mossGreen.withValues(alpha: 0.5)
+                          ? AppTheme.accentNeon.withValues(alpha: 0.5)
                           : Colors.transparent,
                     ),
                   ),
                   child: Row(
                     children: [
                       Icon(opt.icon,
-                          color: selected ? AppTheme.mintGreen : Colors.white54,
+                          color: selected ? AppTheme.secondaryNeon : Colors.white54,
                           size: 20),
                       const SizedBox(width: 12),
                       Text(opt.label,
                           style: TextStyle(
-                            color: selected ? AppTheme.mintGreen : Colors.white70,
+                            color: selected ? AppTheme.secondaryNeon : Colors.white70,
                             fontWeight: selected
                                 ? FontWeight.w700
                                 : FontWeight.w400,
@@ -215,7 +215,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       const Spacer(),
                       if (selected)
                         const Icon(Icons.check_rounded,
-                            color: AppTheme.mintGreen, size: 18),
+                            color: AppTheme.secondaryNeon, size: 18),
                     ],
                   ),
                 ),
@@ -232,13 +232,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
     return Scaffold(
       backgroundColor: AppTheme.warmSand,
       body: SafeArea(
-        child: FutureBuilder<List<GardenModel>>(
-          future: _gardensFuture,
+        child: FutureBuilder<List<BasementModel>>(
+          future: _basementsFuture,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return const Center(
                 child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(AppTheme.mossGreen),
+                  valueColor: AlwaysStoppedAnimation<Color>(AppTheme.accentNeon),
                 ),
               );
             }
@@ -249,7 +249,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               onRefresh: () async {
                 _reload();
               },
-              color: AppTheme.mossGreen,
+              color: AppTheme.accentNeon,
               backgroundColor: AppTheme.warmSand,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -281,8 +281,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Garden Timeline',
-                                style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, color: AppTheme.mossGreen)),
+                            Text('Basement Timeline',
+                                style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900, color: AppTheme.accentNeon)),
                             Text(
                               '${all.length} transformation${all.length == 1 ? '' : 's'}',
                               style: TextStyle(
@@ -306,7 +306,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               ),
                             ],
                           ),
-                          child: const Icon(Icons.home_rounded, color: AppTheme.mossGreen, size: 20),
+                          child: const Icon(Icons.home_rounded, color: AppTheme.accentNeon, size: 20),
                         ),
                         onPressed: () => Navigator.of(context).popUntil((route) => route.isFirst),
                       ),
@@ -364,17 +364,17 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               padding: const EdgeInsets.all(28),
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: AppTheme.mossGreen.withValues(alpha: 0.08),
+                                color: AppTheme.accentNeon.withValues(alpha: 0.08),
                               ),
                               child: const Icon(Icons.eco_rounded,
-                                  size: 52, color: AppTheme.mintGreen),
+                                  size: 52, color: AppTheme.secondaryNeon),
                             ),
                             const SizedBox(height: 20),
-                            Text('No gardens yet',
+                            Text('No basements yet',
                                 style: Theme.of(context).textTheme.titleMedium),
                             const SizedBox(height: 8),
                             Text(
-                              'Start creating your first garden transformation!',
+                              'Start creating your first basement transformation!',
                               style: TextStyle(
                                   color: AppTheme.slate.withValues(alpha: 0.7),
                                   fontSize: 14),
@@ -393,11 +393,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 120),
                       itemCount: all.length,
                       itemBuilder: (context, index) {
-                        final garden = all[index];
-                        final selected = _selectedIds.contains(garden.id);
+                        final basement = all[index];
+                        final selected = _selectedIds.contains(basement.id);
 
                         return _HistoryCard(
-                          garden: garden,
+                          basement: basement,
                           buildImage: _buildImage,
                           isSelecting: _isSelecting,
                           isSelected: selected,
@@ -405,13 +405,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
                             if (_isSelecting) {
                               setState(() {
                                 if (selected) {
-                                  _selectedIds.remove(garden.id);
+                                  _selectedIds.remove(basement.id);
                                 } else {
-                                  _selectedIds.add(garden.id);
+                                  _selectedIds.add(basement.id);
                                 }
                               });
                             } else {
-                              _openDetail(context, garden, all);
+                              _openDetail(context, basement, all);
                             }
                           },
                           onLongPress: () {
@@ -419,7 +419,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                             if (!_isSelecting) {
                               setState(() {
                                 _isSelecting = true;
-                                _selectedIds.add(garden.id);
+                                _selectedIds.add(basement.id);
                               });
                             }
                           },
@@ -436,21 +436,21 @@ class _HistoryScreenState extends State<HistoryScreen> {
     );
   }
 
-  void _openDetail(BuildContext ctx, GardenModel garden, List<GardenModel> all) {
+  void _openDetail(BuildContext ctx, BasementModel basement, List<BasementModel> all) {
     showModalBottomSheet(
       context: ctx,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (_) => HistoryDetailSheet(
-        garden: garden,
+        basement: basement,
         buildImage: _buildImage,
         onDelete: () async {
           Navigator.pop(ctx);
-          final confirm = await _showDeleteDialog(ctx, 'this garden');
+          final confirm = await _showDeleteDialog(ctx, 'this basement');
           if (!confirm) return;
           final storage = context.read<StorageService>();
-          final remaining = all.where((g) => g.id != garden.id).toList();
-          await storage.saveGardens(remaining);
+          final remaining = all.where((g) => g.id != basement.id).toList();
+          await storage.saveBasements(remaining);
           _reload();
         },
       ),
@@ -462,7 +462,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
 // History Card
 // ─────────────────────────────────────────────────────────
 class _HistoryCard extends StatelessWidget {
-  final GardenModel garden;
+  final BasementModel basement;
   final Widget Function(String) buildImage;
   final bool isSelecting;
   final bool isSelected;
@@ -470,7 +470,7 @@ class _HistoryCard extends StatelessWidget {
   final VoidCallback onLongPress;
 
   const _HistoryCard({
-    required this.garden,
+    required this.basement,
     required this.buildImage,
     required this.isSelecting,
     required this.isSelected,
@@ -489,7 +489,7 @@ class _HistoryCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
           border: isSelected
-              ? Border.all(color: AppTheme.mossGreen, width: 2.5)
+              ? Border.all(color: AppTheme.accentNeon, width: 2.5)
               : null,
           boxShadow: [
             BoxShadow(
@@ -504,7 +504,7 @@ class _HistoryCard extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              buildImage(garden.resultImagePath),
+              buildImage(basement.resultImagePath),
               // Gradient
               Positioned(
                 bottom: 0,
@@ -537,7 +537,7 @@ class _HistoryCard extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            garden.styleName,
+                            basement.styleName,
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w700,
@@ -548,14 +548,14 @@ class _HistoryCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            _formatDate(garden.timestamp),
+                            _formatDate(basement.timestamp),
                             style: const TextStyle(
                                 color: Colors.white60, fontSize: 12),
                           ),
                         ],
                       ),
                     ),
-                    if (garden.isFavorite)
+                    if (basement.isFavorite)
                       const Icon(Icons.favorite_rounded,
                           color: Colors.redAccent, size: 18),
                   ],
@@ -572,11 +572,11 @@ class _HistoryCard extends StatelessWidget {
                     height: 28,
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? AppTheme.mossGreen
+                          ? AppTheme.accentNeon
                           : Colors.black.withValues(alpha: 0.4),
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: isSelected ? AppTheme.mossGreen : Colors.white54,
+                        color: isSelected ? AppTheme.accentNeon : Colors.white54,
                         width: 2,
                       ),
                     ),
@@ -606,13 +606,13 @@ class _HistoryCard extends StatelessWidget {
 // History Detail Bottom Sheet
 // ─────────────────────────────────────────────────────────
 class HistoryDetailSheet extends StatefulWidget {
-  final GardenModel garden;
+  final BasementModel basement;
   final Widget Function(String) buildImage;
   final VoidCallback onDelete;
 
   const HistoryDetailSheet({
     super.key,
-    required this.garden,
+    required this.basement,
     required this.buildImage,
     required this.onDelete,
   });
@@ -626,7 +626,7 @@ class _HistoryDetailSheetState extends State<HistoryDetailSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final g = widget.garden;
+    final g = widget.basement;
     final screenH = MediaQuery.of(context).size.height;
 
     return Container(
@@ -779,17 +779,17 @@ class _HistoryDetailSheetState extends State<HistoryDetailSheet> {
     return SnackBar(
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      backgroundColor: isSuccess ? AppTheme.mossGreen : AppTheme.slate,
+      backgroundColor: isSuccess ? AppTheme.accentNeon : AppTheme.slate,
       content: Text(msg, style: const TextStyle(fontWeight: FontWeight.w500)),
     );
   }
 
-  void _openFullscreen(BuildContext ctx, GardenModel g) {
+  void _openFullscreen(BuildContext ctx, BasementModel g) {
     Navigator.push(
       ctx,
       MaterialPageRoute(
         builder: (_) => _FullscreenView(
-          garden: g,
+          basement: g,
           buildImage: widget.buildImage,
         ),
       ),
@@ -810,10 +810,10 @@ class _HistoryDetailSheetState extends State<HistoryDetailSheet> {
 // Full Screen View
 // ─────────────────────────────────────────────────────────
 class _FullscreenView extends StatefulWidget {
-  final GardenModel garden;
+  final BasementModel basement;
   final Widget Function(String) buildImage;
 
-  const _FullscreenView({required this.garden, required this.buildImage});
+  const _FullscreenView({required this.basement, required this.buildImage});
 
   @override
   State<_FullscreenView> createState() => _FullscreenViewState();
@@ -837,10 +837,10 @@ class _FullscreenViewState extends State<_FullscreenView> {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            widget.buildImage(widget.garden.originalImagePath),
+            widget.buildImage(widget.basement.originalImagePath),
             ClipRect(
               clipper: _RightClipper(_sliderX),
-              child: widget.buildImage(widget.garden.resultImagePath),
+              child: widget.buildImage(widget.basement.resultImagePath),
             ),
             // Divider
             Positioned(
@@ -910,7 +910,7 @@ class _FullscreenViewState extends State<_FullscreenView> {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    widget.garden.styleName,
+                    widget.basement.styleName,
                     style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w700,
@@ -979,10 +979,10 @@ class _HeaderIconBtn extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: AppTheme.mossGreen.withValues(alpha: 0.1),
+              color: AppTheme.accentNeon.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Icon(icon, color: AppTheme.mossGreen, size: 22),
+            child: Icon(icon, color: AppTheme.accentNeon, size: 22),
           ),
           if (badge != null)
             Positioned(
@@ -1019,15 +1019,15 @@ class _SelectionBar extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
-        color: AppTheme.mossGreen.withValues(alpha: 0.15),
+        color: AppTheme.accentNeon.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppTheme.mossGreen.withValues(alpha: 0.3)),
+        border: Border.all(color: AppTheme.accentNeon.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
           Text('$count selected',
               style: const TextStyle(
-                  color: AppTheme.mintGreen,
+                  color: AppTheme.secondaryNeon,
                   fontWeight: FontWeight.w600,
                   fontSize: 14)),
           const Spacer(),

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../theme/app_theme.dart';
-import '../../models/garden_style.dart';
+import '../../models/basement_style.dart';
 import '../../mock/mock_data.dart';
 import '../../widgets/glass_container.dart';
 import 'generating_screen.dart';
@@ -11,7 +11,7 @@ import '../../src/constant.dart';
 
 class CustomStudioScreen extends StatefulWidget {
   final String imagePath;
-  final GardenStyle selectedStyle;
+  final BasementStyle selectedStyle;
 
   const CustomStudioScreen({
     super.key,
@@ -34,7 +34,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
   double _colorVibrancy = 0.6;
 
   // Selection States
-  String _season = 'Spring';
+  String _season = 'Cyberpunk';
   String _timeOfDay = 'Golden Hour';
   int _selectedPathway = 0;
   int _selectedLighting = 0;
@@ -44,19 +44,19 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
   late PageController _previewController;
 
   final List<Map<String, dynamic>> _seasonData = [
-    {'name': 'Spring', 'icon': '🌸', 'color': const Color(0xFFE91E63), 'desc': 'Cherry blossoms & fresh greens'},
-    {'name': 'Summer', 'icon': '☀️', 'color': const Color(0xFFFF9800), 'desc': 'Full bloom & vibrant colors'},
-    {'name': 'Autumn', 'icon': '🍂', 'color': const Color(0xFFFF5722), 'desc': 'Warm tones & falling leaves'},
-    {'name': 'Winter', 'icon': '❄️', 'color': const Color(0xFF2196F3), 'desc': 'Frost-kissed & evergreen'},
+    {'name': 'Cyberpunk', 'icon': '🌸', 'color': const Color(0xFFE91E63), 'desc': 'Cherry blossoms & fresh greens'},
+    {'name': 'Cozy', 'icon': '☀️', 'color': const Color(0xFFFF9800), 'desc': 'Full bloom & vibrant colors'},
+    {'name': 'Industrial', 'icon': '🍂', 'color': const Color(0xFFFF5722), 'desc': 'Warm tones & falling leaves'},
+    {'name': 'Neon', 'icon': '❄️', 'color': const Color(0xFF2196F3), 'desc': 'Frost-kissed & evergreen'},
   ];
 
   final List<Map<String, dynamic>> _timeData = [
     {'name': 'Dawn', 'icon': '🌅', 'color': const Color(0xFFE1BEE7)},
-    {'name': 'Morning', 'icon': '🌤️', 'color': const Color(0xFFFFF176)},
+    {'name': 'Overhead', 'icon': '🌤️', 'color': const Color(0xFFFFF176)},
     {'name': 'Golden Hour', 'icon': '🌇', 'color': const Color(0xFFFFB74D)},
     {'name': 'Sunset', 'icon': '🌆', 'color': const Color(0xFFFF8A65)},
     {'name': 'Twilight', 'icon': '🌙', 'color': const Color(0xFF9FA8DA)},
-    {'name': 'Night', 'icon': '🌃', 'color': const Color(0xFF5C6BC0)},
+    {'name': 'Dark', 'icon': '🌃', 'color': const Color(0xFF5C6BC0)},
   ];
 
   final List<String> _sectionTabs = [
@@ -188,7 +188,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                             _sunlight = 0.7;
                             _treeSize = 0.5;
                             _colorVibrancy = 0.6;
-                            _season = 'Spring';
+                            _season = 'Cyberpunk';
                             _timeOfDay = 'Golden Hour';
                             _selectedPathway = 0;
                             _selectedLighting = 0;
@@ -235,7 +235,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          'Adjust every detail to create your perfect ${widget.selectedStyle.name.toLowerCase()} garden',
+                          'Adjust every detail to create your perfect ${widget.selectedStyle.name.toLowerCase()} basement',
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.6),
                             fontSize: 12,
@@ -282,7 +282,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                         child: TabBar(
                           controller: _tabController,
                           isScrollable: true,
-                          indicatorColor: AppTheme.mossGreen,
+                          indicatorColor: AppTheme.accentNeon,
                           indicatorWeight: 3,
                           indicatorPadding: const EdgeInsets.symmetric(horizontal: 8),
                           labelColor: Colors.white,
@@ -342,13 +342,13 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                               );
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppTheme.mossGreen,
+                              backgroundColor: AppTheme.accentNeon,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(18),
                               ),
                               elevation: 6,
                               shadowColor:
-                                  AppTheme.mossGreen.withValues(alpha: 0.4),
+                                  AppTheme.accentNeon.withValues(alpha: 0.4),
                             ),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -357,7 +357,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                                     color: Colors.white, size: 20),
                                 SizedBox(width: 10),
                                 Text(
-                                  'Generate Garden Design',
+                                  'Generate Basement Design',
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontSize: 16,
@@ -393,7 +393,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Season Selector
-          _SectionLabel(label: 'Season', icon: Icons.eco_rounded),
+          _SectionLabel(label: 'Vibe', icon: Icons.eco_rounded),
           const SizedBox(height: 12),
           SizedBox(
             height: 100,
@@ -472,7 +472,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
           const SizedBox(height: 20),
 
           // Time of Day
-          _SectionLabel(label: 'Time of Day', icon: Icons.schedule_rounded),
+          _SectionLabel(label: 'Main Lighting', icon: Icons.light_mode),
           const SizedBox(height: 12),
           SizedBox(
             height: 44,
@@ -535,7 +535,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
           _SliderRow(
             label: 'Sunlight Intensity',
             value: _sunlight,
-            icon: Icons.wb_sunny_rounded,
+            icon: Icons.lightbulb,
             activeColor: AppTheme.sunGlow,
             onChanged: (v) => setState(() => _sunlight = v),
           ),
@@ -546,7 +546,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
             label: 'Color Vibrancy',
             value: _colorVibrancy,
             icon: Icons.palette_rounded,
-            activeColor: AppTheme.coral,
+            activeColor: AppTheme.secondaryNeon,
             onChanged: (v) => setState(() => _colorVibrancy = v),
           ),
         ],
@@ -562,33 +562,33 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _SliderRow(
-            label: 'Plant Density',
+            label: 'Furniture Density',
             value: _density,
-            icon: Icons.grass_rounded,
-            activeColor: AppTheme.mossGreen,
+            icon: Icons.chair_alt,
+            activeColor: AppTheme.accentNeon,
             onChanged: (v) => setState(() => _density = v),
-            leftLabel: 'Sparse',
+            leftLabel: 'Minimal',
             rightLabel: 'Dense',
           ),
           const SizedBox(height: 8),
           _SliderRow(
-            label: 'Flower Coverage',
+            label: 'Neon Lighting',
             value: _flowers,
-            icon: Icons.local_florist_rounded,
-            activeColor: AppTheme.roseGold,
+            icon: Icons.lightbulb_outline,
+            activeColor: AppTheme.secondaryNeon,
             onChanged: (v) => setState(() => _flowers = v),
             leftLabel: 'Subtle',
-            rightLabel: 'Abundant',
+            rightLabel: 'Intense',
           ),
           const SizedBox(height: 8),
           _SliderRow(
-            label: 'Tree Scale',
+            label: 'Screen Size',
             value: _treeSize,
-            icon: Icons.park_rounded,
+            icon: Icons.tv,
             activeColor: const Color(0xFF66BB6A),
             onChanged: (v) => setState(() => _treeSize = v),
             leftLabel: 'Small',
-            rightLabel: 'Grand',
+            rightLabel: 'Full',
           ),
 
           const SizedBox(height: 20),
@@ -675,12 +675,12 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
                     margin: const EdgeInsets.only(right: 10),
                     decoration: BoxDecoration(
                       color: isSelected
-                          ? AppTheme.mossGreen.withValues(alpha: 0.15)
+                          ? AppTheme.accentNeon.withValues(alpha: 0.15)
                           : Colors.white.withValues(alpha: 0.05),
                       borderRadius: BorderRadius.circular(18),
                       border: Border.all(
                         color: isSelected
-                            ? AppTheme.mossGreen.withValues(alpha: 0.5)
+                            ? AppTheme.accentNeon.withValues(alpha: 0.5)
                             : Colors.white.withValues(alpha: 0.08),
                         width: isSelected ? 2 : 1,
                       ),
@@ -717,7 +717,7 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
           const SizedBox(height: 24),
 
           // Additional hardscape options
-          _SectionLabel(label: 'Garden Structures', icon: Icons.fence_rounded),
+          _SectionLabel(label: 'Basement Features', icon: Icons.widgets),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -725,10 +725,10 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
             children: [
               _ToggleChip(label: '🏡 Pergola', isOn: true),
               _ToggleChip(label: '🪑 Seating', isOn: false),
-              _ToggleChip(label: '🔥 Fire Pit', isOn: false),
+              _ToggleChip(label: '🔊 Surround Sound', isOn: false),
               _ToggleChip(label: '🏗️ Raised Beds', isOn: true),
-              _ToggleChip(label: '🧱 Retaining Wall', isOn: false),
-              _ToggleChip(label: '🚪 Garden Gate', isOn: false),
+              _ToggleChip(label: '🛋️ Sofa', isOn: false),
+              _ToggleChip(label: '🎱 Pool Table', isOn: false),
             ],
           ),
         ],
@@ -826,14 +826,14 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
             activeColor: AppTheme.sunGlow,
             onChanged: (_) {},
             leftLabel: 'Dim',
-            rightLabel: 'Bright',
+            rightLabel: 'Blinding',
           ),
         ],
       ),
     );
   }
 
-  // ============ WATER TAB ============
+  // ============ AMENITIES TAB ============
   Widget _buildWaterTab() {
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
@@ -841,18 +841,18 @@ class _CustomStudioScreenState extends State<CustomStudioScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _SliderRow(
-            label: 'Water Element Scale',
+            label: 'Amenities Scale',
             value: _water,
-            icon: Icons.water_drop_rounded,
+            icon: Icons.kitchen,
             activeColor: AppTheme.skyBlue,
             onChanged: (v) => setState(() => _water = v),
             leftLabel: 'None',
-            rightLabel: 'Grand',
+            rightLabel: 'Full',
           ),
 
           const SizedBox(height: 20),
 
-          _SectionLabel(label: 'Water Feature Type', icon: Icons.waves_rounded),
+          _SectionLabel(label: 'Amenities Type', icon: Icons.fastfood),
           const SizedBox(height: 12),
           SizedBox(
             height: 100,
@@ -1083,12 +1083,12 @@ class _ToggleChipState extends State<_ToggleChip> {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           color: _on
-              ? AppTheme.mossGreen.withValues(alpha: 0.15)
+              ? AppTheme.accentNeon.withValues(alpha: 0.15)
               : Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: _on
-                ? AppTheme.mossGreen.withValues(alpha: 0.4)
+                ? AppTheme.accentNeon.withValues(alpha: 0.4)
                 : Colors.white.withValues(alpha: 0.08),
           ),
         ),

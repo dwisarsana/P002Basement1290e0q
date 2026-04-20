@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../theme/app_theme.dart';
 import '../../mock/mock_data.dart';
-import '../../models/garden_style.dart';
+import '../../models/basement_style.dart';
 import 'custom_studio_screen.dart';
 
 class StyleLibraryScreen extends StatefulWidget {
@@ -24,14 +24,16 @@ class _StyleLibraryScreenState extends State<StyleLibraryScreen>
 
   final List<Map<String, dynamic>> _categories = [
     {'name': 'All', 'icon': Icons.apps_rounded, 'emoji': '🌍'},
-    {'name': 'Minimal', 'icon': Icons.spa_rounded, 'emoji': '🧘'},
-    {'name': 'Lush', 'icon': Icons.forest_rounded, 'emoji': '🌴'},
-    {'name': 'Classic', 'icon': Icons.account_balance_rounded, 'emoji': '🏛️'},
+    {'name': 'Futuristic', 'icon': Icons.memory_rounded, 'emoji': '🚀'},
+    {'name': 'Entertainment', 'icon': Icons.movie_rounded, 'emoji': '🍿'},
+    {'name': 'Active', 'icon': Icons.fitness_center_rounded, 'emoji': '💪'},
     {'name': 'Modern', 'icon': Icons.architecture_rounded, 'emoji': '🏙️'},
-    {'name': 'Wild', 'icon': Icons.nature_rounded, 'emoji': '🌿'},
+    {'name': 'Classic', 'icon': Icons.account_balance_rounded, 'emoji': '🏛️'},
+    {'name': 'Workspace', 'icon': Icons.work_rounded, 'emoji': '💻'},
+    {'name': 'Relaxation', 'icon': Icons.spa_rounded, 'emoji': '🧘'},
   ];
 
-  List<GardenStyle> get _filteredStyles {
+  List<BasementStyle> get _filteredStyles {
     final category = _categories[_selectedCategoryIndex]['name'] as String;
     var styles = category == 'All'
         ? MockData.styles
@@ -49,7 +51,7 @@ class _StyleLibraryScreenState extends State<StyleLibraryScreen>
     return styles;
   }
 
-  void _showStyleDetail(GardenStyle style) {
+  void _showStyleDetail(BasementStyle style) {
     HapticFeedback.lightImpact();
     showModalBottomSheet(
       context: context,
@@ -237,19 +239,19 @@ class _StyleLibraryScreenState extends State<StyleLibraryScreen>
                           horizontal: 18, vertical: 10),
                       decoration: BoxDecoration(
                         color: isSelected
-                            ? AppTheme.mossGreen
+                            ? AppTheme.accentNeon
                             : AppTheme.mistWhite,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
                           color: isSelected
-                              ? AppTheme.mossGreen
+                              ? AppTheme.accentNeon
                               : Colors.transparent,
                         ),
                         boxShadow: isSelected
                             ? [
                                 BoxShadow(
                                   color:
-                                      AppTheme.mossGreen.withValues(alpha: 0.25),
+                                      AppTheme.accentNeon.withValues(alpha: 0.25),
                                   blurRadius: 12,
                                   offset: const Offset(0, 4),
                                 ),
@@ -364,7 +366,7 @@ class _StyleLibraryScreenState extends State<StyleLibraryScreen>
 }
 
 class _StyleGridCard extends StatelessWidget {
-  final GardenStyle style;
+  final BasementStyle style;
   final bool isFavorite;
   final VoidCallback onTap;
   final VoidCallback onFavorite;
@@ -557,11 +559,11 @@ class _StyleGridCard extends StatelessWidget {
   Color _getDifficultyColor(String difficulty) {
     switch (difficulty) {
       case 'Easy':
-        return AppTheme.mossGreen;
+        return AppTheme.accentNeon;
       case 'Medium':
         return AppTheme.sunGlow;
       case 'Hard':
-        return AppTheme.coral;
+        return AppTheme.secondaryNeon;
       default:
         return AppTheme.slate;
     }
@@ -569,7 +571,7 @@ class _StyleGridCard extends StatelessWidget {
 }
 
 class _StyleListCard extends StatelessWidget {
-  final GardenStyle style;
+  final BasementStyle style;
   final bool isFavorite;
   final VoidCallback onTap;
   final VoidCallback onFavorite;
@@ -682,13 +684,13 @@ class _StyleListCard extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: AppTheme.mossGreen.withValues(alpha: 0.1),
+                          color: AppTheme.accentNeon.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
                           style.difficulty,
                           style: const TextStyle(
-                            color: AppTheme.mossGreen,
+                            color: AppTheme.accentNeon,
                             fontSize: 10,
                             fontWeight: FontWeight.w600,
                           ),
@@ -710,7 +712,7 @@ class _StyleListCard extends StatelessWidget {
 }
 
 class _StyleDetailSheet extends StatelessWidget {
-  final GardenStyle style;
+  final BasementStyle style;
   final bool isFavorite;
   final VoidCallback onFavorite;
   final VoidCallback onSelect;
@@ -836,7 +838,7 @@ class _StyleDetailSheet extends StatelessWidget {
                           style.moodDescription,
                           style: TextStyle(
                             fontSize: 15,
-                            color: AppTheme.mossGreen.withValues(alpha: 0.8),
+                            color: AppTheme.accentNeon.withValues(alpha: 0.8),
                             fontStyle: FontStyle.italic,
                             fontWeight: FontWeight.w500,
                           ),
@@ -866,10 +868,10 @@ class _StyleDetailSheet extends StatelessWidget {
                             icon: Icons.trending_up_rounded,
                             label: style.difficulty,
                             color: style.difficulty == 'Easy'
-                                ? AppTheme.mossGreen
+                                ? AppTheme.accentNeon
                                 : style.difficulty == 'Medium'
                                     ? AppTheme.sunGlow
-                                    : AppTheme.coral,
+                                    : AppTheme.secondaryNeon,
                           ),
                           const SizedBox(width: 10),
                           _StatChip(
@@ -899,16 +901,16 @@ class _StyleDetailSheet extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 14, vertical: 8),
                             decoration: BoxDecoration(
-                              color: AppTheme.mossGreen.withValues(alpha: 0.08),
+                              color: AppTheme.accentNeon.withValues(alpha: 0.08),
                               borderRadius: BorderRadius.circular(12),
                               border: Border.all(
-                                color: AppTheme.mossGreen.withValues(alpha: 0.15),
+                                color: AppTheme.accentNeon.withValues(alpha: 0.15),
                               ),
                             ),
                             child: Text(
                               tag,
                               style: const TextStyle(
-                                color: AppTheme.mossGreen,
+                                color: AppTheme.accentNeon,
                                 fontSize: 13,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -937,12 +939,12 @@ class _StyleDetailSheet extends StatelessWidget {
                               Container(
                                 padding: const EdgeInsets.all(6),
                                 decoration: BoxDecoration(
-                                  color: AppTheme.mintGreen.withValues(alpha: 0.15),
+                                  color: AppTheme.secondaryNeon.withValues(alpha: 0.15),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: const Icon(
                                   Icons.check_rounded,
-                                  color: AppTheme.mossGreen,
+                                  color: AppTheme.accentNeon,
                                   size: 14,
                                 ),
                               ),
@@ -968,13 +970,13 @@ class _StyleDetailSheet extends StatelessWidget {
                         child: ElevatedButton(
                           onPressed: onSelect,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: AppTheme.mossGreen,
+                            backgroundColor: AppTheme.accentNeon,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(18),
                             ),
                             elevation: 4,
                             shadowColor:
-                                AppTheme.mossGreen.withValues(alpha: 0.3),
+                                AppTheme.accentNeon.withValues(alpha: 0.3),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,

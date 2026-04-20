@@ -93,7 +93,7 @@ class _NavBarItem extends StatelessWidget {
               child: Icon(
                 icon,
                 color: isActive
-                    ? AppTheme.mossGreen
+                    ? AppTheme.accentNeon
                     : AppTheme.slate.withValues(alpha: 0.5),
                 size: 24,
               ),
@@ -104,7 +104,7 @@ class _NavBarItem extends StatelessWidget {
               width: isActive ? 4 : 0,
               height: 4,
               decoration: const BoxDecoration(
-                color: AppTheme.mossGreen,
+                color: AppTheme.accentNeon,
                 shape: BoxShape.circle,
               ),
             ),
